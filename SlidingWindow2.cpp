@@ -89,6 +89,7 @@ int main(){
         r=0;
         sum=0;
         for(l=0;l<n;l++){
+            //rはlに対して条件を満たすインデックスの最小値
             while(r<n && sum+a[r] < s){
                 sum += a[r++];
             }
