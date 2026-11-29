@@ -1,4 +1,6 @@
 //https://github.com/youmiyanyue6-jpg/AtcoderLibrary
+//尺取り法実装の参考にしたサイト
+//https://qiita.com/drken/items/ecd1a472d3a0e7db8dce
 
 #include<stdio.h>
 #include<stdlib.h>
@@ -89,18 +91,15 @@ int main(){
         r=0;
         sum=0;
         for(l=0;l<n;l++){
-            if(l>r){
-                r=l;
-                sum=0;
-            }
 
-            while(r<n){
-                if(sum+a[r] > x[i]) break;
+            while(r<n && sum+a[r] <= x[i]){
                 sum += a[r++];
             }
 
             ans+=r-l;
-            sum-=a[l];
+            
+            if(l==r) r++;
+            else sum -= a[l];
         }
         printf("%lld\n",ans);
     }
